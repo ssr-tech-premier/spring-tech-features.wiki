@@ -75,3 +75,26 @@ Add some properties to your **spring-service-registry** -> /src/main/resources/a
 - When  customer-service is run with specific profile as -Dspring.profiles.active=dev , then customer-service-dev.properties will be picked on application startup.
 
 - For address-service application.properties is not created in address-service -> /src/main/resources/. When the application is starting it will pick up address-service.properties as default properties.
+
+## **Routing and Filtering**
+
+- Spring Cloud Netflix includes an embedded Zuul proxy, which we can enable with the @EnableZuulProxy annotation. This will turn the Gateway application into a reverse proxy that forwards relevant calls to other services
+
+- spring-zuul -> org.ssr.tech.premier.zuul.SpringZuulApplication
+
+- To forward requests from the Gateway application, we need to tell Zuul the routes that it should watch and the services to which to forward requests to those routes. We specify routes using properties under zuul.routes in src/main/resources/application.properties
+
+- spring-zuul -> src/main/resources/application.properties
+
+ `zuul.routes.customer.path=/customer/**`
+
+ `zuul.routes.customer.serviceId=customer-service`
+
+ `zuul.routes.address.path=/address/**`
+
+ `zuul.routes.address.serviceId=address-service`
+
+- spring-zuul is configured with port 9300
+
+- Accessing  http://localhost:9300/customer/greeting will hit customer-service greeting api http://localhost:9100/greeting
+- Accessing  http://localhost:9300/address/greeting will hit address-service greeting api http://localhost:9200/greeting 
